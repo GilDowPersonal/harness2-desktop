@@ -1,0 +1,72 @@
+[package]
+name = "harness2-desktop"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Independent Rust desktop client for Harness² text refinement on macOS"
+license = "Apache-2.0"
+repository = "https://github.com/GilDowPersonal/harness2-desktop"
+publish = false
+
+[dependencies]
+base64 = "0.22"
+getrandom = "0.4"
+libc = "0.2"
+objc2 = "0.6.5"
+reqwest = { version = "0.12.28", default-features = false, features = ["blocking", "rustls-tls-native-roots", "json"] }
+ring = "0.17"
+security-framework = "3.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+similar = "2.7"
+tokio = { version = "1", features = ["rt", "time", "macros"] }
+url = "2.5"
+
+[dependencies.objc2-app-kit]
+version = "0.3.2"
+default-features = false
+features = [
+    "NSAccessibilityProtocols", "NSAlert", "NSAppearance", "NSApplication",
+    "NSAttributedString", "NSBezierPath", "NSBitmapImageRep", "NSBox", "NSButton",
+    "NSButtonCell", "NSCell", "NSClipView", "NSColor", "NSColorSpace", "NSControl", "NSCursor",
+    "NSEvent", "NSFont", "NSFontDescriptor", "NSFontManager", "NSGraphics",
+    "NSGraphicsContext", "NSImage", "NSImageRep", "NSImageView", "NSLayoutManager", "NSMenu",
+    "NSMenuItem", "NSMenuItemCell", "NSNibDeclarations", "NSOpenPanel", "NSPanel",
+    "NSParagraphStyle", "NSPasteboard", "NSPopUpButton", "NSProgressIndicator", "NSResponder",
+    "NSRunningApplication", "NSSavePanel", "NSScreen", "NSScrollView", "NSScroller",
+    "NSSearchField", "NSSecureTextField", "NSSegmentedControl", "NSStackView", "NSText",
+    "NSTextContainer", "NSTextField", "NSTextFieldCell", "NSTextInputClient", "NSTextStorage",
+    "NSTextView", "NSUserInterfaceValidation", "NSView", "NSViewController",
+    "NSVisualEffectView", "NSWindow", "NSWindowController", "NSWorkspace", "block2",
+    "objc2-core-foundation", "objc2-core-graphics", "objc2-quartz-core", "std",
+]
+
+[dependencies.objc2-core-graphics]
+version = "0.3.2"
+default-features = false
+features = [
+    "CGColor", "CGGeometry", "std",
+]
+
+[dependencies.objc2-foundation]
+version = "0.3.2"
+default-features = false
+features = [
+    "NSArray", "NSAttributedString", "NSAutoreleasePool", "NSData", "NSDate", "NSDictionary",
+    "NSError", "NSGeometry", "NSNotification", "NSObjCRuntime", "NSObject", "NSProcessInfo",
+    "NSRange", "NSRunLoop", "NSSet", "NSString", "NSTimer", "NSURL", "NSValue", "std",
+]
+
+[dependencies.objc2-quartz-core]
+version = "0.3.2"
+default-features = false
+features = [
+    "CALayer", "objc2-core-foundation", "objc2-core-graphics", "std",
+]
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+opt-level = "s"

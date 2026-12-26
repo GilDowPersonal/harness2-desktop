@@ -1,0 +1,17 @@
+/target/
+/dist/
+/.omx/
+/.codex/
+/.idea/
+/.vscode/
+.DS_Store
+*.dmg
+*.app/
+*.log
+*.key
+*.p12
+*.pem
+.env*
+chats.json
+
+/.ruff_cache/

@@ -1,0 +1,12 @@
+Harness² Desktop
+
+This independent macOS application adapts the text refinement scheduler from
+Google Research Harness². The original code is copyright 2026 Google LLC.
+The adaptation implements the scheduler in Rust and provides a desktop
+interface, provider integration, and live refinement graph.
+
+Upstream source:
+https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191
+
+See LICENSE for the Apache License, Version 2.0.
+See THIRD_PARTY_NOTICES.txt for component licenses and attribution.
